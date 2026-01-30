@@ -31,7 +31,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 app.get("/",(req:Request,res:Response)=>{
     const response: ResponseType = {
         status: ResponseStatus.SUCCESS, 
-        message: "Welcome to the Product Management API"
+        message: "Main server is running successfully",
     };
     return res.status(HttpStatusCode.OK).json(response);
 });

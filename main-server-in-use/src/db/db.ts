@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import EnvData from "../data/env.data.ts";
+import EnvData from "../data/env.data";
 
 export default class MongoDB {
     public static instance: MongoDB = new MongoDB();

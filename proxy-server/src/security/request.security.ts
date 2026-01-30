@@ -3,6 +3,7 @@ import EnvData from "../data/env.data";
 
 import CryptoJS from "crypto-js";
 import { HttpStatusCode, ResponseStatus } from "../utils/enum.utils";
+import type { ResponseType } from "../types/response.type";
 
 export default class RequestSecurity{
     public static receiveReq = (req: Request, res: Response, next: NextFunction): Response | null => {
@@ -23,7 +24,7 @@ export default class RequestSecurity{
                     const data = decrypted.toString(CryptoJS.enc.Utf8); 
                     const url = req.originalUrl;
                     if (data != url) {
-                        const finalResponse = {
+                        const finalResponse: ResponseType = {
                             status: ResponseStatus.ERROR,
                             message: "Invalid request",
                         };
@@ -33,14 +34,14 @@ export default class RequestSecurity{
                     return null;
                 } catch (error) {
                     console.log("error", error);
-                    const finalResponse = {
+                    const finalResponse: ResponseType = {
                         status: ResponseStatus.ERROR,
                         message: "Invalid request",
                     };
                     return res.status(HttpStatusCode.BAD_REQUEST).json(finalResponse);
                 }
             } else {
-                const finalResponse = {
+                const finalResponse: ResponseType = {
                     status: ResponseStatus.ERROR,
                     message: "Invalid request",
                 };
@@ -57,7 +58,7 @@ export default class RequestSecurity{
                         next();
                         return null;
                     } else {
-                        const finalResponse = {
+                        const finalResponse: ResponseType = {
                             status: ResponseStatus.ERROR,
                             message: "Invalid request",
                         };
@@ -65,7 +66,7 @@ export default class RequestSecurity{
                     }
                 } catch (error) {
                     console.log("error", error);
-                    const finalResponse = {
+                    const finalResponse: ResponseType = {
                         status: ResponseStatus.ERROR,
                         message: "Invalid request",
                     };
@@ -77,7 +78,7 @@ export default class RequestSecurity{
                     const data = decrypted.toString(CryptoJS.enc.Utf8);
                     const url = req.originalUrl;
                     if (data != url) {
-                        const finalResponse = {
+                        const finalResponse: ResponseType = {
                             status: ResponseStatus.ERROR,
                             message: "Invalid request",
                         };
@@ -87,21 +88,21 @@ export default class RequestSecurity{
                     return null;
                 } catch (error) {
                     console.log("error", error);
-                    const finalResponse = {
+                    const finalResponse: ResponseType = {
                         status: ResponseStatus.ERROR,
                         message: "Invalid request",
                     };
                     return res.status(HttpStatusCode.BAD_REQUEST).json(finalResponse);
                 }
             } else {
-                const finalResponse = {
+                const finalResponse: ResponseType = {
                     status: ResponseStatus.ERROR,
                     message: "Invalid request",
                 };
                 return res.status(HttpStatusCode.BAD_REQUEST).json(finalResponse);
             }
         } else {
-            const finalResponse = {
+            const finalResponse: ResponseType = {
                 status: ResponseStatus.ERROR,
                 message: "Invalid request",
             };

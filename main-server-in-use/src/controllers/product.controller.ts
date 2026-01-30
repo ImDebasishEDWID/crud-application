@@ -114,7 +114,7 @@ export default class ProductController{
             };
             return res.status(HttpStatusCode.BAD_REQUEST).json(responseData);
         }
-        const {error: bodyError} = ProductValidator.instance.addProductSchema.validate(req.body || {});
+        const {error: bodyError} = ProductValidator.instance.updateProductSchema.validate(req.body || {});
         if(bodyError){
             const responseData: ResponseType = {
                 status: ResponseStatus.ERROR,
@@ -128,7 +128,7 @@ export default class ProductController{
             if(!product){
                 const responseData: ResponseType = {
                     status: ResponseStatus.ERROR,
-                    message: "Product is not updated!",
+                    message: "Product does not exist!",
                 };
                 return res.status(HttpStatusCode.BAD_REQUEST).json(responseData);
             }

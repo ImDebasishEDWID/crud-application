@@ -50,7 +50,7 @@ const productServer = createProxyMiddleware<Request,Response>({
 app.get("/",(req: Request, res: Response) => {
     const finalResponse = {
         status: ResponseStatus.SUCCESS,
-        message: "Proxy server is running",
+        message: "Proxy server is running successfully",
     };
     res.json(finalResponse);
 });
