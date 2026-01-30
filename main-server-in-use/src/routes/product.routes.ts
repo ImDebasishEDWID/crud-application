@@ -1,5 +1,5 @@
 import express from "express";
-import ProductController from "../controllers/product.controller.ts";
+import ProductController from "../controllers/product.controller";
 
 
 export default class ProductRoute{

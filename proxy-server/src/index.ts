@@ -6,8 +6,8 @@ import bodyParser from "body-parser";
 import {createProxyMiddleware} from "http-proxy-middleware";
 import { HttpStatusCode, ResponseStatus } from "./utils/enum.utils";
 import EnvData from "./data/env.data";
-import RequestSecurity from "./security/request.security.ts";
-import ResponseSecurity from "./security/response.security.ts";
+import RequestSecurity from "./security/request.security";
+import ResponseSecurity from "./security/response.security";
 
 const app = express();
 
@@ -25,7 +25,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 app.use((err: any, req: Request, res: Response, next: NextFunction): Response | null => {
     if (err) {
-        const finalResponse: ResponseType = {
+        const finalResponse = {
             status: ResponseStatus.ERROR,
             message: "Invalid JSON payload",
         };
@@ -46,9 +46,24 @@ const productServer = createProxyMiddleware<Request,Response>({
         },
 });
 
+//Default route
+app.get("/",(req: Request, res: Response) => {
+    const finalResponse = {
+        status: ResponseStatus.SUCCESS,
+        message: "Proxy server is running",
+    };
+    res.json(finalResponse);
+});
+
 app.use("/api/v1/product",productServer);
 
-
+app.use((req: Request, res: Response) => {
+    const finalResponse = {
+        status: ResponseStatus.ERROR,
+        message: "Route not found",
+    };
+    res.status(HttpStatusCode.NOT_FOUND).json(finalResponse);
+});
 
 const port = EnvData.PORT || 8000;
 app.listen(port,()=>{
